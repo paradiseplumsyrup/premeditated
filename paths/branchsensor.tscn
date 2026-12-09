@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ybq7uiancqjx"]
+
+[ext_resource type="Script" uid="uid://ct8ifotahb513" path="res://paths/branchsensor.gd" id="1_7w21s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+
+[node name="branchsensor" type="Area2D" unique_id=1361870666]
+script = ExtResource("1_7w21s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=671213005]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

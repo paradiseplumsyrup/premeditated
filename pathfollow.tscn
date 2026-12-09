@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dtt3n4invodia"]
+
+[ext_resource type="Script" uid="uid://rcphh1jbwprf" path="res://pathfollow.gd" id="1_sridp"]
+[ext_resource type="PackedScene" uid="uid://b0ehhc3e6ixfq" path="res://item.tscn" id="2_fnqdg"]
+
+[node name="PathFollow2D" type="PathFollow2D" unique_id=1824150280]
+rotation = -2.9844823
+loop = false
+script = ExtResource("1_sridp")
+speed = 250.0
+
+[node name="item" parent="." unique_id=1525114588 instance=ExtResource("2_fnqdg")]
+
+[connection signal="go_backwards" from="item" to="." method="_on_item_go_backwards"]
+[connection signal="go_forwards" from="item" to="." method="_on_item_go_forwards"]

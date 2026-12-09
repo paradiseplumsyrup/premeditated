@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b0ehhc3e6ixfq"]
+
+[ext_resource type="Script" uid="uid://b8pgu5r2lou7n" path="res://item.gd" id="1_ttk8k"]
+[ext_resource type="Texture2D" uid="uid://darvvi33wskam" path="res://temp/img/powerupGreen.png" id="2_ttk8k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttk8k"]
+size = Vector2(29, 28)
+
+[node name="item" type="Area2D" unique_id=1525114588]
+script = ExtResource("1_ttk8k")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2083131656]
+texture = ExtResource("2_ttk8k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=271747802]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_ttk8k")
+
+[node name="Timer" type="Timer" parent="." unique_id=819796287]
+wait_time = 0.25
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
