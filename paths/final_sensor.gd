@@ -3,19 +3,28 @@ extends Area2D
 @export var correct_type: String
 @export var wrong_type: String
 
-var total_scored_items: int #in this area
+@export var sprite: Texture2D
+
+signal scored
+
+func _ready() -> void:
+	if sprite:
+		$Sprite2D.texture = sprite
 
 func _on_area_entered(area: Area2D) -> void:
+	if not area.is_in_group("detectable_items"):
+		return
 	match correct_type:
 		"good":
 			good_sensor(area)
 		"evil":
 			evil_sensor(area)
-	total_scored_items += 1
-	if total_scored_items == ItemCount.total_items - 2 and not ItemCount.last_item:
+	ItemCount.overall_scored_items += 1
+	if ItemCount.overall_scored_items == ItemCount.total_items - 1 and not ItemCount.last_item:
 		ItemCount.last_item = true
 		for item in get_tree().get_nodes_in_group("detectable_items"):
 			item.get_parent().speed = 1000
+	emit_signal("scored")
 	area.get_parent().queue_free()
 
 func evil_sensor(area) -> void:

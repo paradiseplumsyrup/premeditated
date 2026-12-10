@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bcqq7vbab6uet"]
+
+[ext_resource type="Curve2D" uid="uid://8p34ichgcmdl" path="res://paths/curves/testcurve.tres" id="1_qomgl"]
+[ext_resource type="Script" uid="uid://p74iwiugr8y8" path="res://paths/defaultpath.gd" id="2_qv387"]
+
+[node name="defaultpath" type="Path2D" unique_id=1307779247]
+curve = ExtResource("1_qomgl")
+script = ExtResource("2_qv387")
+line_width = 2.0

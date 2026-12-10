@@ -9,7 +9,6 @@ var features = [
 ]
 
 var touche_able = false
-var _last_switch_msec: int = 0
 
 var personal_feature: String = "":
 	set(value):
@@ -18,7 +17,6 @@ var personal_feature: String = "":
 			check_feature()
 
 func _ready() -> void:
-	# Fallback in case you place an item manually in the editor without setting it
 	if personal_feature == "":
 		personal_feature = ["red", "green"].pick_random()
 	check_feature()
@@ -54,26 +52,24 @@ func _on_mouse_exited() -> void:
 		set_modulate_intensity(Color.WHITE,1.0)
 		$"..".speed = 250
 
-func switch_path(branch: Path2D, world_pos: Vector2) -> void:
-	if branch == null:
-		return
+func switch_path(branch: Path2D, new_direction: int = -1) -> void:
 	var follower: PathFollow2D = get_parent()
-	if follower.get_parent() == branch:
+	if branch == null or not follower is PathFollow2D or follower.get_parent() == branch:
 		return
-	if Time.get_ticks_msec() - _last_switch_msec < 100:
-		return
-	_last_switch_msec = Time.get_ticks_msec()
-	_deferred_switch_path.call_deferred(branch, world_pos)
-
-func _deferred_switch_path(branch: Path2D, world_pos: Vector2) -> void:
-	var follower: PathFollow2D = get_parent()
-	if follower.get_parent() == branch:
-		return
-	follower.reparent(branch)
+	var world_pos: Vector2 = global_position
 	var local_pos: Vector2 = branch.to_local(world_pos)
 	var max_len: float = branch.curve.get_baked_length()
 	var offset: float = branch.curve.get_closest_offset(local_pos)
-	follower.progress = clampf(offset, 2.0, maxf(2.0, max_len - 2.0))
+	follower.progress = offset
+	if not follower.loop:
+		if offset < max_len * 0.2:
+			follower.direction = true
+		elif offset > max_len * 0.8:
+			follower.direction = false
+		elif new_direction != -1:
+			follower.direction = bool(new_direction)
+	follower.reparent(branch, false)
+	follower.progress = offset
 
 func _on_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:

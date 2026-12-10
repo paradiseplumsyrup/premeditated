@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bu2jjkrdellwt"]
+
+[ext_resource type="Script" uid="uid://dnqfijonxixuw" path="res://paths/final_sensor.gd" id="1_d2bku"]
+[ext_resource type="Texture2D" uid="uid://cqbffmsd2behs" path="res://temp/img/powerupBlue_star.png" id="2_2ibyo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+
+[node name="GoodArea" type="Area2D" unique_id=1518786485]
+script = ExtResource("1_d2bku")
+correct_type = "good"
+wrong_type = "evil"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=93841792]
+texture = ExtResource("2_2ibyo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1580256908]
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

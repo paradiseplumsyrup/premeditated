@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ttk8k"]
 size = Vector2(29, 28)
 
-[node name="item" type="Area2D" unique_id=1525114588]
+[node name="item" type="Area2D" unique_id=1525114588 groups=["detectable_items"]]
 script = ExtResource("1_ttk8k")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2083131656]

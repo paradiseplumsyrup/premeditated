@@ -28,6 +28,7 @@ window/stretch/aspect="expand"
 
 detectable_items=""
 branch_sensors=""
+end_areas=""
 
 [physics]
 

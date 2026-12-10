@@ -1,96 +1,168 @@
 [gd_scene format=3 uid="uid://cp8vrnlqqy18c"]
 
 [ext_resource type="Script" uid="uid://cepfx4k0rxm27" path="res://gametest.gd" id="1_p5vg0"]
-[ext_resource type="Curve2D" uid="uid://8p34ichgcmdl" path="res://paths/curves/testcurve.tres" id="2_gmta8"]
-[ext_resource type="PackedScene" uid="uid://dtt3n4invodia" path="res://pathfollow.tscn" id="2_p5vg0"]
+[ext_resource type="PackedScene" uid="uid://bcqq7vbab6uet" path="res://paths/defaultpath.tscn" id="2_hena6"]
+[ext_resource type="Texture2D" uid="uid://g0l4o3c1g2yy" path="res://temp/img/brain3.png" id="2_rrsi8"]
 [ext_resource type="PackedScene" uid="uid://ybq7uiancqjx" path="res://paths/branchsensor.tscn" id="4_ej2ap"]
-[ext_resource type="Texture2D" uid="uid://cqbffmsd2behs" path="res://temp/img/powerupBlue_star.png" id="4_rrsi8"]
-[ext_resource type="Curve2D" uid="uid://db40k7u05s1ph" path="res://paths/curves/curvebranch1.tres" id="4_v4xn6"]
-[ext_resource type="Script" uid="uid://dnqfijonxixuw" path="res://paths/final_sensor.gd" id="5_8vmlu"]
-[ext_resource type="Curve2D" uid="uid://5labty8g8hvf" path="res://paths/curves/curvebranch2.tres" id="5_d5s5n"]
 [ext_resource type="Texture2D" uid="uid://vollytgnacih" path="res://temp/img/powerupRed_star.png" id="5_ej2ap"]
-[ext_resource type="Curve2D" uid="uid://w4ali3ojngs1" path="res://paths/curves/curvebadpath.tres" id="6_6qpwc"]
+[ext_resource type="PackedScene" uid="uid://bu2jjkrdellwt" path="res://end_area.tscn" id="8_hena6"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+[sub_resource type="Curve2D" id="Curve2D_rrsi8"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 269, 456, 0, 0, 0, 0, 209, 428, 0, 0, 0, 0, 163, 378, 0, 0, 0, 0, 155, 318, 0, 0, 0, 0, 160, 253, 0, 0, 0, 0, 196, 195, 0, 0, 0, 0, 243, 138, 0, 0, 0, 0, 306, 91, 0, 0, 0, 0, 316.08908, 84.39193, 0, 0, 0, 0, 382, 52, 0, 0, 0, 0, 473, 21, 0, 0, 0, 0, 584, 5, 0, 0, 0, 0, 683, 19, 0, 0, 0, 0, 761, 46, 0, 0, 0, 0, 862, 100, 0, 0, 0, 0, 931, 179, 0, 0, 0, 0, 990, 279, 0, 0, 0, 0, 1007, 356, 0, 0, 0, 0, 971, 338, 0, 0, 0, 0, 921, 340, 0, 0, 0, 0, 870, 386, 0, 0, 0, 0, 852, 435, 0, 0, 0, 0, 873, 494, 0, 0, 0, 0, 886, 558, 0, 0, 0, 0, 858, 607, 0, 0, 0, 0, 799, 629, 0, 0, 0, 0, 703, 601, 0, 0, 0, 0, 625, 536, 0, 0, 0, 0, 558, 493, 0, 0, 0, 0, 453.06354, 482)
+}
+point_count = 30
 
-[node name="gametest" type="Node2D" unique_id=1083859223]
+[sub_resource type="Curve2D" id="Curve2D_g4v7s"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 241, 152, 0, 0, 0, 0, 267, 183, 0, 0, 0, 0, 268, 216, 0, 0, 0, 0, 247, 240, 0, 0, 0, 0, 221, 319, 0, 0, 0, 0, 246, 385, 0, 0, 0, 0, 282, 410, 0, 0, 0, 0, 342, 428, 0, 0, 0, 0, 395, 417, 0, 0, 0, 0, 435, 381, 0, 0, 0, 0, 447, 341, 0, 0, 0, 0, 475, 316, 0, 0, 0, 0, 501, 317)
+}
+point_count = 13
+
+[sub_resource type="Curve2D" id="Curve2D_yf5fn"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 448, 336, 0, 0, 0, 0, 372, 267, 0, 0, 0, 0, 354, 208, 0, 0, 0, 0, 376, 155, 0, 0, 0, 0, 423, 123, 0, 0, 0, 0, 445, 113, 0, 0, 0, 0, 485, 98, 0, 0, 0, 0, 565, 91, 0, 0, 0, 0, 652, 94, 0, 0, 0, 0, 724, 120, 0, 0, 0, 0, 768, 141, 0, 0, 0, 0, 782, 153, 0, 0, 0, 0, 787, 168, 0, 0, 0, 0, 768, 202, 0, 0, 0, 0, 729, 249)
+}
+point_count = 15
+
+[sub_resource type="Curve2D" id="Curve2D_ej2ap"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 790, 168, 0, 0, 0, 0, 838, 187, 0, 0, 0, 0, 874, 219, 0, 0, 0, 0, 891, 248, 0, 0, 0, 0, 879, 307, 0, 0, 0, 0, 848, 338, 0, 0, 0, 0, 819, 361, 0, 0, 0, 0, 779, 371, 0, 0, 0, 0, 695, 380, 0, 0, 0, 0, 608, 366, 0, 0, 0, 0, 500, 317)
+}
+point_count = 11
+
+[sub_resource type="Curve2D" id="Curve2D_8vmlu"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 586, 521, 0, 0, 0, 0, 589, 496, 0, 0, 0, 0, 568, 446, 0, 0, 0, 0, 523, 419, 0, 0, 0, 0, 496, 381, 0, 0, 0, 0, 485, 357, 0, 0, 0, 0, 490, 328, 0, 0, 0, 0, 499, 312, 0, 0, 0, 0, 527, 285, 0, 0, 0, 0, 548, 269, 0, 0, 0, 0, 620, 254, 0, 0, 0, 0, 695, 242, 0, 0, 0, 0, 729, 248)
+}
+point_count = 13
+
+[sub_resource type="Curve2D" id="Curve2D_bsimp"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 542, 272, 0, 0, 0, 0, 539, 234, 0, 0, 0, 0, 508, 202, 0, 0, 0, 0, 474, 191, 0, 0, 0, 0, 499, 169, 0, 0, 0, 0, 477, 139, 0, 0, 0, 0, 424, 119)
+}
+point_count = 7
+
+[sub_resource type="Curve2D" id="Curve2D_hena6"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 729, 247, 0, 0, 0, 0, 722, 207, 0, 0, 0, 0, 689, 174, 0, 0, 0, 0, 643, 157, 0, 0, 0, 0, 580, 141)
+}
+point_count = 5
+
+[node name="gametest" type="Node2D" unique_id=1083859223 node_paths=PackedStringArray("default_path")]
 script = ExtResource("1_p5vg0")
 how_many_items = 10
+default_path = NodePath("paths/defaultpath")
 
-[node name="defaultpath" type="Path2D" parent="." unique_id=1321610158]
-position = Vector2(12, 8)
-curve = ExtResource("2_gmta8")
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1421052256]
+modulate = Color(0.012617188, 0.012617188, 0.012617188, 1)
+z_index = -1
+offset_left = 144.0
+offset_top = 15.0
+offset_right = 1007.6996
+offset_bottom = 636.0
+texture = ExtResource("2_rrsi8")
+expand_mode = 3
 
-[node name="PathFollow2D" parent="defaultpath" unique_id=1824150280 instance=ExtResource("2_p5vg0")]
-visible = false
-position = Vector2(24, 531)
-rotation = -0.84593016
+[node name="paths" type="Node2D" parent="." unique_id=10574177]
 
-[node name="branch1" type="Path2D" parent="." unique_id=1428959004]
-curve = ExtResource("4_v4xn6")
+[node name="defaultpath" parent="paths" unique_id=1307779247 instance=ExtResource("2_hena6")]
+scale = Vector2(0.9976526, 1)
+curve = SubResource("Curve2D_rrsi8")
 
-[node name="branch2" type="Path2D" parent="." unique_id=525515990]
-curve = ExtResource("5_d5s5n")
+[node name="path2" parent="paths" unique_id=582902566 instance=ExtResource("2_hena6")]
+curve = SubResource("Curve2D_g4v7s")
 
-[node name="badpath" type="Path2D" parent="." unique_id=1213315812]
-curve = ExtResource("6_6qpwc")
+[node name="path3" parent="paths" unique_id=346178068 instance=ExtResource("2_hena6")]
+curve = SubResource("Curve2D_yf5fn")
 
-[node name="sensors" type="Node" parent="." unique_id=1657078650]
+[node name="path4" parent="paths" unique_id=152938783 instance=ExtResource("2_hena6")]
+curve = SubResource("Curve2D_ej2ap")
 
-[node name="branchsensor" parent="sensors" unique_id=1361870666 node_paths=PackedStringArray("dedicated_branch") groups=["branch_sensors"] instance=ExtResource("4_ej2ap")]
-position = Vector2(345, 153)
-dedicated_branch = NodePath("../../branch2")
+[node name="path5" parent="paths" unique_id=774404056 instance=ExtResource("2_hena6")]
+curve = SubResource("Curve2D_8vmlu")
+
+[node name="path6" parent="paths" unique_id=1030883501 instance=ExtResource("2_hena6")]
+curve = SubResource("Curve2D_bsimp")
+
+[node name="path7" parent="paths" unique_id=1376607563 instance=ExtResource("2_hena6")]
+curve = SubResource("Curve2D_hena6")
+
+[node name="sensors" type="Node2D" parent="." unique_id=244430221]
+
+[node name="branchsensor" parent="sensors" unique_id=1361870666 node_paths=PackedStringArray("dedicated_branch", "end_of_game_branch") groups=["branch_sensors"] instance=ExtResource("4_ej2ap")]
+position = Vector2(241, 150)
+dedicated_branch = NodePath("../../paths/path2")
+end_of_game_branch = NodePath("../../paths/defaultpath")
 first_branch = true
 
-[node name="branchsensor2" parent="sensors" unique_id=1392107212 node_paths=PackedStringArray("dedicated_branch") instance=ExtResource("4_ej2ap")]
-position = Vector2(428, 214)
-dedicated_branch = NodePath("../../branch1")
-branch_no = 1
+[node name="branchsensor2" parent="sensors" unique_id=132567892 node_paths=PackedStringArray("dedicated_branch", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+position = Vector2(447, 340)
+dedicated_branch = NodePath("../../paths/path3")
+end_of_game_branch = NodePath("../../paths/path2")
+evil_reroute_branch = NodePath("../../paths/path3")
+is_evil_reroute_point = true
 
-[node name="branchsensor3" parent="sensors" unique_id=631218921 node_paths=PackedStringArray("dedicated_branch") instance=ExtResource("4_ej2ap")]
-position = Vector2(613, 175)
-dedicated_branch = NodePath("../../branch1")
+[node name="branchsensor3" parent="sensors" unique_id=912382679 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+position = Vector2(499, 317)
+dedicated_branch = NodePath("../../paths/path5")
+alternative_branch_nodes = [NodePath("../../paths/path4"), NodePath("../../paths/path2")]
+end_of_game_branch = NodePath("../../paths/path5")
+evil_reroute_branch = NodePath("../../paths/path5")
+is_evil_reroute_point = true
 forwards = false
-branch_no = 2
+forced_switch = true
 
-[node name="branchsensor4" parent="sensors" unique_id=1908776485 node_paths=PackedStringArray("dedicated_branch") instance=ExtResource("4_ej2ap")]
-position = Vector2(692, 47)
-dedicated_branch = NodePath("../../badpath")
-branch_no = 3
+[node name="branchsensor4" parent="sensors" unique_id=477294657 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+position = Vector2(542, 269)
+dedicated_branch = NodePath("../../paths/path6")
+alternative_branch_nodes = [NodePath("../../paths/path5")]
+end_of_game_branch = NodePath("../../paths/path5")
+evil_reroute_branch = NodePath("../../paths/path5")
+is_evil_reroute_point = true
+reverse_on_evil_reroute = true
+forced_switch = true
 
-[node name="branchsensor5" parent="sensors" unique_id=1871448526 node_paths=PackedStringArray("dedicated_branch") instance=ExtResource("4_ej2ap")]
-position = Vector2(878, 407)
-dedicated_branch = NodePath("../../defaultpath")
-branch_no = 4
+[node name="branchsensor5" parent="sensors" unique_id=266130644 node_paths=PackedStringArray("dedicated_branch", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+position = Vector2(427, 121)
+dedicated_branch = NodePath("../../paths/path6")
+end_of_game_branch = NodePath("../../paths/path3")
+evil_reroute_branch = NodePath("../../paths/path6")
+reverse_on_evil_reroute = true
 
-[node name="badbranchsensor" parent="sensors" unique_id=13386614 node_paths=PackedStringArray("dedicated_branch") instance=ExtResource("4_ej2ap")]
-position = Vector2(883, 119)
-dedicated_branch = NodePath("../../defaultpath")
-branch_no = 5
+[node name="branchsensor6" parent="sensors" unique_id=207217180 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+position = Vector2(584, 521)
+dedicated_branch = NodePath("../../paths/defaultpath")
+alternative_branch_nodes = [NodePath("../../paths/path5")]
+end_of_game_branch = NodePath("../../paths/defaultpath")
+evil_reroute_branch = NodePath("../../paths/path5")
+is_evil_reroute_point = true
 
-[node name="GoodArea" type="Area2D" parent="." unique_id=1436722184]
-position = Vector2(1070, 420)
-script = ExtResource("5_8vmlu")
-correct_type = "good"
-wrong_type = "evil"
+[node name="branchsensor7" parent="sensors" unique_id=447970954 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+position = Vector2(788, 167)
+dedicated_branch = NodePath("../../paths/path4")
+alternative_branch_nodes = [NodePath("../../paths/path5")]
+end_of_game_branch = NodePath("../../paths/path4")
+evil_reroute_branch = NodePath("../../paths/path3")
+is_evil_reroute_point = true
+switch_chance = 0.5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="GoodArea" unique_id=1101187115]
-shape = SubResource("RectangleShape2D_g4v7s")
+[node name="branchsensor8" parent="sensors" unique_id=1198131187 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+position = Vector2(729, 249)
+dedicated_branch = NodePath("../../paths/path7")
+alternative_branch_nodes = [NodePath("../../paths/path3"), NodePath("../../paths/path5")]
+end_of_game_branch = NodePath("../../paths/path5")
+evil_reroute_branch = NodePath("../../paths/path7")
+is_evil_reroute_point = true
+forced_switch = true
 
-[node name="Sprite2D" type="Sprite2D" parent="GoodArea" unique_id=1196053437]
-texture = ExtResource("4_rrsi8")
+[node name="end_areas" type="Node2D" parent="." unique_id=1512901805]
 
-[node name="BadArea" type="Area2D" parent="." unique_id=1312751068]
-position = Vector2(1065, 103)
-script = ExtResource("5_8vmlu")
+[node name="GoodArea" parent="end_areas" unique_id=1518786485 groups=["end_areas"] instance=ExtResource("8_hena6")]
+position = Vector2(466, 481)
+
+[node name="BadArea" parent="end_areas" unique_id=1984217426 groups=["end_areas"] instance=ExtResource("8_hena6")]
+position = Vector2(600, 147)
 correct_type = "evil"
 wrong_type = "good"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BadArea" unique_id=2133272376]
-shape = SubResource("RectangleShape2D_g4v7s")
-
-[node name="Sprite2D" type="Sprite2D" parent="BadArea" unique_id=763314674]
-texture = ExtResource("5_ej2ap")
-
-[connection signal="area_entered" from="GoodArea" to="GoodArea" method="_on_area_entered"]
-[connection signal="area_entered" from="BadArea" to="BadArea" method="_on_area_entered"]
+sprite = ExtResource("5_ej2ap")
