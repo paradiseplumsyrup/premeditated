@@ -90,71 +90,73 @@ curve = SubResource("Curve2D_hena6")
 
 [node name="sensors" type="Node2D" parent="." unique_id=244430221]
 
-[node name="branchsensor" parent="sensors" unique_id=1361870666 node_paths=PackedStringArray("dedicated_branch", "end_of_game_branch") groups=["branch_sensors"] instance=ExtResource("4_ej2ap")]
-position = Vector2(241, 150)
-dedicated_branch = NodePath("../../paths/path2")
-end_of_game_branch = NodePath("../../paths/defaultpath")
-first_branch = true
+[node name="branchsensor" parent="sensors" unique_id=1361870666 node_paths=PackedStringArray("owner_path", "target_paths", "last_item_paths", "evil_last_item_paths") groups=["branch_sensors"] instance=ExtResource("4_ej2ap")]
+position = Vector2(238, 148)
+owner_path = NodePath("../../paths/defaultpath")
+required_direction = 1
+target_paths = [NodePath("../../paths/path2")]
+last_item_paths = [NodePath("../../paths/path2")]
+evil_last_item_paths = [NodePath("../../paths/path2")]
 
-[node name="branchsensor2" parent="sensors" unique_id=132567892 node_paths=PackedStringArray("dedicated_branch", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+[node name="branchsensor2" parent="sensors" unique_id=132567892 node_paths=PackedStringArray("owner_path", "target_paths", "last_item_paths", "evil_last_item_paths") instance=ExtResource("4_ej2ap")]
 position = Vector2(447, 340)
-dedicated_branch = NodePath("../../paths/path3")
-end_of_game_branch = NodePath("../../paths/path2")
-evil_reroute_branch = NodePath("../../paths/path3")
-is_evil_reroute_point = true
+owner_path = NodePath("../../paths/path2")
+required_direction = 1
+target_paths = [NodePath("../../paths/path3")]
+switch_chance = 1.0
+last_item_paths = [NodePath("../../paths/path2")]
+evil_last_item_paths = [NodePath("../../paths/path2")]
 
-[node name="branchsensor3" parent="sensors" unique_id=912382679 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+[node name="branchsensor3" parent="sensors" unique_id=912382679 node_paths=PackedStringArray("owner_path", "target_paths") instance=ExtResource("4_ej2ap")]
 position = Vector2(499, 317)
-dedicated_branch = NodePath("../../paths/path5")
-alternative_branch_nodes = [NodePath("../../paths/path4"), NodePath("../../paths/path2")]
-end_of_game_branch = NodePath("../../paths/path5")
-evil_reroute_branch = NodePath("../../paths/path5")
-is_evil_reroute_point = true
-forwards = false
-forced_switch = true
-
-[node name="branchsensor4" parent="sensors" unique_id=477294657 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
-position = Vector2(542, 269)
-dedicated_branch = NodePath("../../paths/path6")
-alternative_branch_nodes = [NodePath("../../paths/path5")]
-end_of_game_branch = NodePath("../../paths/path5")
-evil_reroute_branch = NodePath("../../paths/path5")
-is_evil_reroute_point = true
-reverse_on_evil_reroute = true
-forced_switch = true
-
-[node name="branchsensor5" parent="sensors" unique_id=266130644 node_paths=PackedStringArray("dedicated_branch", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
-position = Vector2(427, 121)
-dedicated_branch = NodePath("../../paths/path6")
-end_of_game_branch = NodePath("../../paths/path3")
-evil_reroute_branch = NodePath("../../paths/path6")
-reverse_on_evil_reroute = true
-
-[node name="branchsensor6" parent="sensors" unique_id=207217180 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
-position = Vector2(584, 521)
-dedicated_branch = NodePath("../../paths/defaultpath")
-alternative_branch_nodes = [NodePath("../../paths/path5")]
-end_of_game_branch = NodePath("../../paths/defaultpath")
-evil_reroute_branch = NodePath("../../paths/path5")
-is_evil_reroute_point = true
-
-[node name="branchsensor7" parent="sensors" unique_id=447970954 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
-position = Vector2(788, 167)
-dedicated_branch = NodePath("../../paths/path4")
-alternative_branch_nodes = [NodePath("../../paths/path5")]
-end_of_game_branch = NodePath("../../paths/path4")
-evil_reroute_branch = NodePath("../../paths/path3")
-is_evil_reroute_point = true
+owner_path = NodePath("../../paths/path5")
+required_direction = 1
+target_paths = [NodePath("../../paths/path2"), NodePath("../../paths/path4")]
+entry_mode = 2
 switch_chance = 0.5
 
-[node name="branchsensor8" parent="sensors" unique_id=1198131187 node_paths=PackedStringArray("dedicated_branch", "alternative_branch_nodes", "end_of_game_branch", "evil_reroute_branch") instance=ExtResource("4_ej2ap")]
+[node name="branchsensor4" parent="sensors" unique_id=477294657 node_paths=PackedStringArray("owner_path", "target_paths", "last_item_paths", "evil_last_item_paths") instance=ExtResource("4_ej2ap")]
+position = Vector2(542, 269)
+owner_path = NodePath("../../paths/path5")
+target_paths = [NodePath("../../paths/path6")]
+last_item_paths = [NodePath("../../paths/path5")]
+last_item_entry = 1
+evil_last_item_paths = [NodePath("../../paths/path5")]
+
+[node name="branchsensor5" parent="sensors" unique_id=266130644 node_paths=PackedStringArray("owner_path", "target_paths", "last_item_paths", "evil_last_item_paths") instance=ExtResource("4_ej2ap")]
+position = Vector2(427, 121)
+owner_path = NodePath("../../paths/path3")
+target_paths = [NodePath("../../paths/path6")]
+entry_mode = 1
+last_item_paths = [NodePath("../../paths/path4")]
+last_item_entry = 1
+evil_last_item_paths = [NodePath("../../paths/path6")]
+evil_last_item_entry = 1
+
+[node name="branchsensor6" parent="sensors" unique_id=207217180 node_paths=PackedStringArray("owner_path", "target_paths", "last_item_paths", "evil_last_item_paths") instance=ExtResource("4_ej2ap")]
+position = Vector2(587, 516)
+owner_path = NodePath("../../paths/defaultpath")
+required_direction = -1
+target_paths = [NodePath("../../paths/path5")]
+switch_chance = 0.5
+last_item_paths = [NodePath("../../paths/defaultpath")]
+evil_last_item_paths = [NodePath("../../paths/path5")]
+
+[node name="branchsensor7" parent="sensors" unique_id=447970954 node_paths=PackedStringArray("owner_path", "target_paths", "last_item_paths", "evil_last_item_paths") instance=ExtResource("4_ej2ap")]
+position = Vector2(788, 167)
+owner_path = NodePath("../../paths/path3")
+target_paths = [NodePath("../../paths/path4")]
+switch_chance = 0.8
+last_item_paths = [NodePath("../../paths/path4")]
+evil_last_item_paths = [NodePath("../../paths/path3")]
+
+[node name="branchsensor8" parent="sensors" unique_id=1198131187 node_paths=PackedStringArray("owner_path", "target_paths", "last_item_paths", "evil_last_item_paths") instance=ExtResource("4_ej2ap")]
 position = Vector2(729, 249)
-dedicated_branch = NodePath("../../paths/path7")
-alternative_branch_nodes = [NodePath("../../paths/path3"), NodePath("../../paths/path5")]
-end_of_game_branch = NodePath("../../paths/path5")
-evil_reroute_branch = NodePath("../../paths/path7")
-is_evil_reroute_point = true
-forced_switch = true
+owner_path = NodePath("../../paths/path5")
+target_paths = [NodePath("../../paths/path7"), NodePath("../../paths/path3")]
+switch_chance = 1.0
+last_item_paths = [NodePath("../../paths/path3"), NodePath("../../paths/path7")]
+evil_last_item_paths = [NodePath("../../paths/path7")]
 
 [node name="end_areas" type="Node2D" parent="." unique_id=1512901805]
 

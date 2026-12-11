@@ -1,11 +1,63 @@
 [gd_scene format=3 uid="uid://ybq7uiancqjx"]
 
-[ext_resource type="Script" uid="uid://ct8ifotahb513" path="res://paths/branchsensor.gd" id="1_7w21s"]
+[sub_resource type="GDScript" id="GDScript_ht6bh"]
+script/source = "extends Area2D
+
+enum EntryMode { START_FORWARDS, END_BACKWARDS, MERGE_CLOSEST }
+
+@export_subgroup(\"Sensor Filter\")
+@export var owner_path: Path2D #the path items will keep on if they don't switch
+@export_enum(\"Any:0\", \"Forwards:1\", \"Backwards:-1\") var required_direction: int = 0
+
+@export_subgroup(\"Normal Branching\")
+@export var target_paths: Array[Path2D] = []
+@export var entry_mode: EntryMode = EntryMode.START_FORWARDS
+@export_range(0.0, 1.0, 0.05) var switch_chance: float = 0.20
+
+@export_subgroup(\"End-of-Game Sorting\")
+@export var last_item_paths: Array[Path2D] = []
+@export var last_item_entry: EntryMode = EntryMode.START_FORWARDS
+@export var evil_last_item_paths: Array[Path2D] = []
+@export var evil_last_item_entry: EntryMode = EntryMode.START_FORWARDS
+
+func _on_area_entered(area: Area2D) -> void:
+	if not area.is_in_group(\"detectable_items\"):
+		return
+	var follower: PathFollow2D = area.get_parent()
+	if not follower is PathFollow2D:
+		return
+	if owner_path and follower.get_parent() != owner_path:
+		return
+	if required_direction == 1 and not follower.direction:
+		return
+	if required_direction == -1 and follower.direction:
+		return
+	if ItemCount.last_item:
+		area.touche_able = false
+		follower.speed = 1500
+		if area.is_in_group(\"evil\") and not evil_last_item_paths.is_empty():
+			_switch(area, evil_last_item_paths, evil_last_item_entry)
+			return
+		if not last_item_paths.is_empty():
+			_switch(area, last_item_paths, last_item_entry)
+			return
+	area.touche_able = true
+	if not target_paths.is_empty() and randf() < switch_chance:
+		_switch(area, target_paths, entry_mode)
+
+func _switch(area: Area2D, pool: Array[Path2D], mode: EntryMode) -> void:
+	var valid := pool.filter(func(p): return p != null)
+	if not valid.is_empty():
+		area.switch_path.call_deferred(valid.pick_random(), mode)
+
+func rand_bool(chance: float = 0.5) -> bool:
+	return randf() < chance
+"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 
 [node name="branchsensor" type="Area2D" unique_id=1361870666]
-script = ExtResource("1_7w21s")
+script = SubResource("GDScript_ht6bh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=671213005]
 shape = SubResource("CircleShape2D_g4v7s")
